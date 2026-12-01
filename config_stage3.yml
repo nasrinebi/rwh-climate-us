@@ -1,0 +1,42 @@
+# Stage 3 analysis settings. Each value is a documented assumption; the
+# sensitivity analysis varies the ones marked (S).
+
+periods:
+  baseline: [1981, 2010]
+  window_years: 30            # moving-window length for reliabilities
+  last_year: 2100
+
+tank:
+  rule: rasp                  # rasp | yas | ybs  (S: all three)
+  runoff_coef: 0.9            # (S) 0.8-0.95; RASP 2018 used 0.9
+  initial_loss_mm: 0.0        # (S) 0, 1, 2 mm first-flush / wetting loss
+  reserve_frac: 0.10          # as RASP 2018
+  # storage expressed as depth over the roof (mm): capacity = depth * roof area
+  storage_mm: [1, 2, 3, 5, 7, 10, 15, 20, 30, 40, 60, 80, 120, 160, 220, 300]
+
+buildings:
+  # representative roofs per urban area and class: quantiles of footprint area
+  roof_quantiles: [0.1667, 0.5, 0.8333]   # medians of the three tertiles
+  classes: [SF, MF, NR]       # single-family, multifamily, non-residential
+
+demand:
+  # persons per single-family footprint: per_dwelling = ACS persons per housing
+  # unit (one dwelling per footprint); acs_units = also scaled by ACS 1-unit
+  # dwellings / SF footprints (lower where accessory buildings are labelled SF) (S)
+  sf_persons: per_dwelling
+  toilet_lpcd: 22.7           # (S) x0.5, x1.5; 4 flushes x 1.5 gal, RASP 2018
+  irrigated_to_roof_ratio: [0.0, 1.0]      # 0 = indoor only; 1 = as RASP 2018
+  nonresidential_demand_fraction: [0.5, 1.0]  # demand / mean baseline roof runoff
+  landscape_kc: 0.8           # (S) 0.6-0.95 (FAO-56 turfgrass range)
+  soil_capacity_mm: 25.0      # (S) root-zone water available to turf
+  irrigation_efficiency: 0.8  # (S)
+  growing_season_tmean_c: 10.0
+  warming_steps_c: [0.0, 1.5, 3.0]  # stepped warming applied to ET0 (Hargreaves factor)
+
+events:
+  large_storm_percentile: 95  # of wet-day (>= 1 mm) baseline rainfall, per point
+
+targets:
+  reliability: 0.8            # design target for lambda_WS and lambda_RC, as 2018
+  emergence_sn: 2.0           # signal-to-noise threshold for time of emergence
+  polynomial_order: 4         # forced-response fit (Hawkins and Sutton 2009)

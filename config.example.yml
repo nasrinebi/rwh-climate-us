@@ -1,0 +1,54 @@
+# Project configuration template. Copy this file to config.yml and edit
+# `root` if you use a folder other than C:\RWH_US. config.yml is not tracked
+# by git, so a Census API key placed there stays on your computer.
+root: C:/RWH_US
+
+study:
+  # Census 2020 urban areas with at least this population are analysed.
+  min_urban_population: 50000
+  # Climate grid cells sampled per urban area (stratified random, fixed seed).
+  max_cells_per_urban_area: 9
+  random_seed: 2026
+  historical_period: [1981, 2010]
+  future_periods:
+    mid_century: [2041, 2070]
+    late_century: [2071, 2100]
+
+census:
+  acs_year: 2022            # ACS 5-year estimates 2018-2022
+  # Optional: a free key from https://api.census.gov/data/key_signup.html
+  # raises the request limit. Leave empty to run without a key.
+  api_key: ""
+
+loca2:
+  stac_historical: https://api.water.usgs.gov/gdp/pygeoapi/stac/stac-collection/LOCA2/CMIP6-LOCA2.historical.daily
+  stac_future: https://api.water.usgs.gov/gdp/pygeoapi/stac/stac-collection/LOCA2/CMIP6-LOCA2.future.daily
+  store_historical: s3://mdmf/gdp/LOCA2/CMIP6-LOCA2.historical.daily.zarr/
+  store_future: s3://mdmf/gdp/LOCA2/CMIP6-LOCA2.future.daily.zarr/
+  variables: [pr, tasmax, tasmin]
+  scenarios: [ssp245, ssp370, ssp585]
+  # "all" uses every member; "first" keeps one member per model (r1 or lowest).
+  members: first
+  # First historical year extracted (1950 = full record).
+  hist_start_year: 1981
+
+conus404:
+  store_historical: s3://hytest/conus404/conus404_hourly.zarr
+  store_pgw: s3://hytest/conus404-pgw/conus404-pgw_hourly.zarr
+  precip_variable: PREC_ACC_NC
+
+gridmet:
+  store: s3://mdmf/gdp/gridMET.zarr/
+  # Point time series are read through OPeNDAP (server-side subsetting).
+  opendap: http://thredds.northwestknowledge.net:8080/thredds/dodsC
+  variables:
+    pet: daily_mean_reference_evapotranspiration_grass
+    tmmx: daily_maximum_temperature
+    tmmn: daily_minimum_temperature
+    pr: precipitation_amount
+
+aorc:
+  bucket_url: https://noaa-nws-aorc-v1-1-1km.s3.amazonaws.com
+  years: [1981, 2020]
+
+osn_endpoint: https://usgs.osn.mghpcc.org/

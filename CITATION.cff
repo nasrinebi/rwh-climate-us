@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article and this software record."
+title: "rwh-climate-us: rainwater harvesting storage under climate change in US cities"
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Alamdari
+    given-names: Nasrin
+    affiliation: "Department of Civil and Environmental Engineering, FAMU-FSU College of Engineering, Tallahassee, FL, USA"
+keywords:
+  - rainwater harvesting
+  - climate change
+  - urban water
+  - stormwater
+  - LOCA2
+  - CMIP6

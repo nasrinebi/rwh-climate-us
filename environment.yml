@@ -1,0 +1,46 @@
+# Conda environment for the national rainwater harvesting study.
+# Create it in Miniforge Prompt (Windows):
+#     cd /d C:\RWH_US\code
+#     mamba env create -f environment.yml
+#     conda activate rwh
+# Versions are pinned to minor releases (patch updates allowed) and were
+# solved for win-64 against conda-forge on 9 November 2026.
+name: rwh
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  # numerics and the RASP model
+  - numpy=2.2
+  - numba=0.61
+  - scipy=1.15
+  - pandas=2.2
+  - pyarrow=19
+  # gridded climate data (zarr stores on the USGS Open Storage Network)
+  - xarray=2025.4
+  - zarr=2.18
+  - dask=2025.4
+  - fsspec=2025.3
+  - s3fs=2025.3
+  - netcdf4=1.7
+  - h5netcdf=1.6
+  - pystac=1.13
+  # vector and spatial data
+  - geopandas=1.0
+  - pyogrio=0.10
+  - shapely=2.1
+  - pyproj=3.7
+  # downloads and utilities
+  - requests=2.32
+  - tqdm=4.67
+  - pyyaml=6.0
+  # analysis, figures and reporting (used from Stage 3 onward)
+  - statsmodels=0.14
+  - scikit-learn=1.6
+  - matplotlib=3.10
+  - cartopy=0.24
+  - openpyxl=3.1
+  - python-docx=1.1
+  - jupyterlab=4.4
+  - pytest=8.3
